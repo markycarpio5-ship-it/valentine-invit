@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Invitation</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            color: #fff;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        .buttons {
+            margin: 30px 0;
+        }
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px;
+            transition: background 0.3s, transform 0.2s;
+        }
+        button:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+        #yesBtn.growing {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            z-index: 1000;
+            font-size: 2em;
+            padding: 20px;
+            animation: none; /* Disable hover during growth */
+        }
+        #letter {
+            display: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-style: italic;
+        }
+        #rejection {
+            display: none;
+            font-size: 1.5em;
+            color: #ff6b6b;
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            color: #ff6b6b;
+            font-size: 2em;
+            animation: float 6s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    <div class="container">
+        <h1>Happy Valentine's Day, Lablab! 💖</h1>
+        <p>Will you be my Valentine? Let's make this day special together. Click below to let me know!</p>
+        <div class="buttons">
+            <button id="yesBtn">Yes! 💕</button>
+            <button id="noBtn">No 😢</button>
+        </div>
+        <div id="letter">
+            <h2>Your Letter:</h2>
+            <p>"Happy Valentines day lablabbbb<br>
+            I'm very happy that you never gave up on me kahit na may mga arguments tayo minsan. Ilymmmmm. This is our first valentines together and not going to be the last, we've spent our first Halloween, Christmas and new year together, HOW GREAT IS THAT HAHA. We'll never give up on each other Oki? If there's a problem, we'll talk and fix it lablab. Ilysm, Happy Valentines 💝"</p>
+        </div>
+        <div id="rejection">
+            <p>Aww, that's okay! Maybe next time? 😘</p>
+        </div>
+    </div>
+
+    <script>
+        // Floating hearts animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 500);
+
+        // Button interactions
+        let scale = 1;
+        let growthInterval;
+
+        document.getElementById('yesBtn').addEventListener('click', function() {
+            clearInterval(growthInterval); // Stop any ongoing growth
+            document.getElementById('yesBtn').classList.remove('growing');
+            document.getElementById('yesBtn').style.transform = 'translate(-50%, -50%) scale(1)'; // Reset
+            document.getElementById('letter').style.display = 'block';
+            document.getElementById('rejection').style.display = 'none';
+            document.querySelector('.buttons').style.display = 'none';
+        });
+
+        document.getElementById('noBtn').addEventListener('click', function() {
+            document.getElementById('letter').style.display = 'none';
+            document.getElementById('rejection').style.display = 'none';
+            document.querySelector('.buttons').style.display = 'block'; // Keep buttons visible for retry
+            const yesBtn = document.getElementById('yesBtn');
+            yesBtn.classList.add('growing');
+            scale = 1;
+            growthInterval = setInterval(() => {
+                scale += 0.1; // Increase scale gradually
+                yesBtn.style.transform = `translate(-50%, -50%) scale(${scale})`;
+                if (scale > 15) { // Stop when it covers the screen (adjust as needed)
+                    clearInterval(growthInterval);
+                    // Optionally, you could add a message or effect here, like changing button text to "Say Yes!"
+                    yesBtn.innerHTML = "Say Yes! 💕";
+                }
+            }, 100); // Grow every 100ms
+        });
+    </script>
+</body>
+</html>
